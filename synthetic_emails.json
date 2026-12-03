@@ -33,5 +33,19 @@
       "body": "Your payment receipt is attached."
     },
     "expected_label": "Receipts"
+  },
+  {
+    "state": {
+      "subject": "Interview availability",
+      "body": "Please confirm your interview availability by Friday."
+    },
+    "expected_label": "Interviews"
+  },
+  {
+    "state": {
+      "subject": "Interview availability",
+      "body": "Please confirm your interview availability when you have a chance."
+    },
+    "expected_label": "Interviews"
   }
 ]
