@@ -1,4 +1,7 @@
 from typesafe_sdk import Choice, TypeSafeClient
+import json
+from pathlib import Path
+from time import perf_counter
 
 state = {
     "subject": "Software Engineering Intern Interview",
@@ -25,17 +28,34 @@ questions = {
 
 
 def main() -> None:
-    with TypeSafeClient(model="jev-latest") as client:
-        response = client.system_one(state=state, questions=questions)
+    fixture_path = Path(__file__).with_name("synthetic_emails.json")
+    cases = json.loads(fixture_path.read_text(encoding="utf-8"))
 
-    category = response.choices["category"]
-    print(f"Model: {response.model}")
-    print(f"Selected category: {category.choice}")
-    print(f"Choice confidence: {category.confidence}")
-    print("Category probabilities:")
-    for label, probability in category.probabilities.items():
-        print(f"  {label}: {probability}")
-    print(f"Usage: {response.usage}")
+    log_path = fixture_path.parent / "runs" / "experiments.jsonl"
+    log_path.parent.mkdir(exist_ok=True)
+
+    for i in range(len(cases)):
+        case = cases[i]  # Start with the rejection email.
+        with TypeSafeClient(model="jev-latest") as client:
+            started = perf_counter()
+            response = client.system_one(state=case["state"], questions=questions)
+            latency_ms = (perf_counter() - started) * 1000
+
+        print(f"Expected category: {case['expected_label']}")
+        category = response.choices["category"]
+        record = {
+            "subject": case["state"]["subject"],
+            "expected": case["expected_label"],
+            "selected": category.choice,
+            "model": response.model,
+            "confidence": category.confidence,
+            "probabilities": category.probabilities,
+            "latency_ms": latency_ms,
+            "question_version": "category-v1",
+        }
+        with log_path.open("a", encoding="utf-8") as log_file:
+            log_file.write(json.dumps(record) + "\n")
+        print(f"Selected category: {category.choice}")
 
 
 if __name__ == "__main__":

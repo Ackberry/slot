@@ -1,0 +1,37 @@
+[
+  {
+    "state": {
+      "subject": "Application update",
+      "body": "Unfortunately, we have decided to proceed with other candidates."
+    },
+    "expected_label": "Rejections"
+  },
+  {
+    "state": {
+      "subject": "Student discount",
+      "body": "USF students receive 30% off their next purchase."
+    },
+    "expected_label": "Promotions"
+  },
+  {
+    "state": {
+      "subject": "Interview preparation digest",
+      "body": "In this week's issue, here are five tips to help you succeed in your next technical interview."
+    },
+    "expected_label": "Newsletters"
+  },
+  {
+    "state": {
+      "subject": "Application received",
+      "body": "Your application has been successfully submitted."
+    },
+    "expected_label": "Job applications"
+  },
+  {
+    "state": {
+      "subject": "Invoice available",
+      "body": "Your payment receipt is attached."
+    },
+    "expected_label": "Receipts"
+  }
+]
