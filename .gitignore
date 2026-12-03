@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+credentials.json
+token.json
+/data/private/
+/runs/
+
+
+#personal learning file
+learning.md
