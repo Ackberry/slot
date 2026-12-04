@@ -2,6 +2,7 @@ from typesafe_sdk import Choice, Noul, NoulCriteria, TypeSafeClient
 import json
 from pathlib import Path
 from time import perf_counter
+from policy import decide_labels
 
 state = {
     "subject": "Software Engineering Intern Interview",
@@ -70,6 +71,15 @@ def main() -> None:
             "question_version": "category-v2",
             "usage": response.usage.model_dump(mode="json")
         }
+
+        record["decision"] = decide_labels(
+            record,
+            primary_cutoff=0.60,
+            min_margin=0.25,
+            secondary_cutoffs={"action_required": 0.80, "time_sensitive": 0.90}
+
+        )
+
         with log_path.open("a", encoding="utf-8") as log_file:
             log_file.write(json.dumps(record) + "\n")
         print(f"Selected category: {category.choice}")
